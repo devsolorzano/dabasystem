@@ -1,0 +1,590 @@
+@import "funciones.less";
+
+// =============================================
+// FONT FACE
+// =============================================
+@font-face {
+    font-family: 'Graphik';
+    src: url('../font/Graphik-Regular-Trial.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Graphik';
+    src: url('../font/Graphik-Medium-Trial.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+// =============================================
+// BASE
+// =============================================
+html {
+    font-size: 62.5%; // 1rem = 10px
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: @fontPrimary;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: @colorPrimary;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+// =============================================
+// MÓDULO HERO SLIDER
+// =============================================
+.mdlheroslider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0;
+    .transition(all, 0.5s, ease);
+
+    &.isScrolled {
+        border-radius: 3rem;
+        width: ~"calc(100% - 6rem)";
+        margin: 0 3rem;
+
+        @media @mobile {
+            border-radius: 0;
+            width: 100%;
+            margin: 0;
+        }
+    }
+
+.mdlherosliderSwiper {
+        width: 100%;
+        height: 100vh;
+        border-radius: inherit;
+    }
+
+    .swiper-slide {
+        position: relative;
+        overflow: hidden;
+    }
+
+    // Background image
+    .mdlherosliderBg {
+        .absoluteFull();
+        z-index: 1;
+
+        img {
+            .imgCover();
+        }
+    }
+
+    // Content overlay
+    .mdlherosliderContent {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 8rem;
+
+        @media @tablet {
+            padding: 0 5rem;
+        }
+
+        @media @mobile {
+            padding: 0 2.4rem;
+            justify-content: flex-start;
+            padding-top: 8rem;
+            height: auto;
+            margin-top: 30rem;
+        }
+    }
+
+    // Title
+    .mdlherosliderTitle {
+        color: @colorWhite;
+        font-size: 5.6rem;
+        font-weight: 400;
+        line-height: 1.15;
+        max-width: 50rem;
+
+        strong {
+            font-weight: 700;
+            display: block;
+        }
+
+        @media @tablet {
+            font-size: 4.4rem;
+            max-width: 40rem;
+        }
+
+        @media @mobile {
+            font-size: 3.6rem;
+            max-width: 28rem;
+            margin-bottom: 2rem;
+        }
+
+        @media @mobileSmall {
+            font-size: 3rem;
+        }
+    }
+
+    // Info area (description + CTA)
+    .mdlherosliderInfo {
+        position: absolute;
+        bottom: 6rem;
+        right: 8rem;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+        max-width: 34rem;
+        padding-left: 3rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.6);
+
+        p {
+            color: @colorWhite;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        @media @tablet {
+            right: 5rem;
+            bottom: 5rem;
+            max-width: 30rem;
+            padding-left: 2.4rem;
+
+            p {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media @mobile {
+            position: relative;
+            bottom: auto;
+            right: auto;
+            max-width: 100%;
+            padding-left: 2rem;
+            gap: 2rem;
+            margin-top: 2rem;
+
+            p {
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    // CTA Button
+    .mdlherosliderCta {
+        display: inline-block;
+        background-color: @colorPrimary;
+        color: @colorWhite;
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 1.4rem 3rem;
+        border-radius: 0.4rem;
+        white-space: nowrap;
+        .transition();
+
+        &:hover {
+            background-color: lighten(@colorPrimary, 10%);
+            transform: translateY(-0.2rem);
+        }
+
+        @media @mobile {
+            padding: 1.2rem 2.4rem;
+            font-size: 1.1rem;
+        }
+    }
+
+    // Navigation arrows
+    .mdlherosliderNav {
+        position: absolute;
+        bottom: 6rem;
+        left: 8rem;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+
+        @media @tablet {
+            bottom: 5rem;
+            left: 5rem;
+        }
+
+        @media @mobile {
+            bottom: 2.4rem;
+            left: 2.4rem;
+        }
+    }
+
+    .mdlherosliderPrev,
+    .mdlherosliderNext {
+        width: 5rem;
+        height: 5rem;
+        padding: 0;
+        .flexCenter();
+        .transition();
+
+        img {
+            width: 5rem;
+            height: 5rem;
+            display: block;
+        }
+
+        &:hover {
+            opacity: 0.8;
+        }
+
+        @media @mobile {
+            width: 4rem;
+            height: 4rem;
+
+            img {
+                width: 4rem;
+                height: 4rem;
+            }
+        }
+    }
+}
+
+// =============================================
+// MÓDULO SEO
+// =============================================
+.mdlseo {
+    position: relative;
+    width: 100%;
+    height: 300vh; // Espacio para la animación de scroll
+
+    @media @tablet {
+        height: auto;
+    }
+
+    @media @mobile {
+        height: auto;
+    }
+
+    .mdlseoSticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(6rem);
+        .transition(all, 1s, cubic-bezier(0.16, 1, 0.3, 1));
+
+        &.isRevealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media @tablet {
+            position: relative;
+            height: auto;
+            opacity: 1;
+            transform: none;
+        }
+
+        @media @mobile {
+            position: relative;
+            height: auto;
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    // Top section
+    .mdlseoTop {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        background-color: @colorWhite;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+        padding: 10rem 8rem 6rem;
+
+        @media @tablet {
+            padding: 8rem 5rem 5rem;
+        }
+
+        @media @mobile {
+            height: 100vh;
+            padding: 4rem 2.4rem;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    // Video de fondo (ocupa todo el top)
+    .mdlseoTopVideo {
+        .absoluteFull();
+        object-fit: cover;
+        z-index: 1;
+    }
+
+    // SVG encima del video
+    .mdlseoTopFons {
+        .absoluteFull();
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+        z-index: 2;
+        transform-origin: center center;
+        will-change: transform, opacity;
+
+        @media @tablet {
+            display: none;
+        }
+
+        @media @mobile {
+            display: none;
+        }
+    }
+
+    // Texto encima del SVG
+    .mdlseoText {
+        position: relative;
+        z-index: 3;
+        max-width: 40rem;
+
+        @media @tablet {
+            display: none;
+        }
+
+        @media @mobile {
+            display: none;
+        }
+    }
+
+    .mdlseoLabel {
+        font-size: 2.4rem;
+        font-weight: 300;
+        line-height: 1.35;
+        color: @colorPrimary;
+        margin-bottom: 1rem;
+    }
+
+    .mdlseoTitle {
+        font-size: 2.4rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: @colorPrimary;
+    }
+
+    // Texto final (visible al terminar la animación)
+    .mdlseoTextFinal {
+        .absoluteFull();
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 8rem;
+        opacity: 0;
+        pointer-events: none;
+        will-change: opacity;
+
+        @media @tablet {
+            position: relative;
+            opacity: 1;
+            pointer-events: auto;
+            padding: 0 5rem;
+        }
+
+        @media @mobile {
+            position: relative;
+            opacity: 1;
+            pointer-events: auto;
+            padding: 0 2.4rem;
+        }
+    }
+
+    // Layout dos columnas
+    .mdlseoTextFinalCols {
+        display: flex;
+        align-items: flex-start;
+        gap: 4rem;
+        width: 100%;
+        max-width: 120rem;
+
+        @media @mobile {
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+    }
+
+    // Columna izquierda: "Impulsem" se mueve con JS
+    .mdlseoTextFinalLeft {
+        flex-shrink: 0;
+        will-change: transform;
+    }
+
+    .mdlseoTextFinalTag {
+        color: @colorWhite;
+        font-size: 4.8rem;
+        font-weight: 700;
+        line-height: 1.1;
+        display: block;
+
+        @media @tablet {
+            font-size: 3.6rem;
+        }
+
+        @media @mobile {
+            font-size: 2.8rem;
+        }
+    }
+
+    // Columna derecha: lista + desc + cta
+    .mdlseoTextFinalRight {
+        flex: 1;
+    }
+
+    .mdlseoTextFinalList {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 3rem;
+    }
+
+    // Cada item con efecto ticker (entra desde abajo empujando hacia arriba)
+    .mdlseoTextFinalItem {
+        color: @colorWhite;
+        font-size: 4.6rem;
+        font-weight: 300;
+        line-height: 1.25;
+        overflow: hidden;
+
+        span {
+            display: block;
+            transform: translateY(100%);
+            opacity: 0;
+            .transition(all, 0.6s, cubic-bezier(0.16, 1, 0.3, 1));
+        }
+
+        &.isVisible span {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media @tablet {
+            font-size: 2.8rem;
+            overflow: visible;
+
+            span {
+                transform: none;
+                opacity: 1;
+            }
+        }
+
+        @media @mobile {
+            font-size: 2rem;
+            overflow: visible;
+
+            span {
+                transform: none;
+                opacity: 1;
+            }
+        }
+    }
+
+    .mdlseoTextFinalDesc {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.5rem;
+        line-height: 1.7;
+        max-width: 52rem;
+        margin-bottom: 3rem;
+        opacity: 0;
+        transform: translateY(1.5rem);
+        .transition(all, 0.6s, ease);
+
+        &.isVisible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media @tablet {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media @mobile {
+            font-size: 1.4rem;
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    // Botón: fondo blanco, texto azul → hover azul claro
+    .mdlseoTextFinalCta {
+        display: inline-block;
+        background-color: @colorWhite;
+        color: @colorPrimary;
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 1.4rem 3rem;
+        border-radius: 0.4rem;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(1.5rem);
+        .transition(all, 0.6s, ease);
+
+        &.isVisible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        &:hover {
+            background-color: #4A7CC7;
+            color: @colorWhite;
+        }
+
+        @media @tablet {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media @mobile {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+}

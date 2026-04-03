@@ -1,0 +1,49 @@
+
+// Colors
+@colorPrimary: #0F265C;
+@colorSecondary: #1A6B8A;
+@colorAccent: #2D8BA8;
+@colorWhite: #FFFFFF;
+@colorDark: #0A1628;
+@colorGray: #6B7280;
+@colorLightGray: #F5F5F5;
+
+// Typography
+@fontPrimary: 'Graphik', sans-serif;
+
+// Breakpoints
+@desktop: ~"(min-width: 1025px)";
+@tablet: ~"(min-width: 768px) and (max-width: 1024px)";
+@mobile: ~"(max-width: 767px)";
+@mobileSmall: ~"(max-width: 374px)";
+
+// Mixins
+.flexCenter() {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flexBetween() {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.absoluteFull() {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.imgCover() {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.transition(@property: all, @duration: 0.3s, @easing: ease) {
+    transition: @property @duration @easing;
+}
